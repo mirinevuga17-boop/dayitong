@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大一统帝国大挑战</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ink-bg" aria-hidden="true"></div>
+  <main class="app-shell">
+    <section id="coverPage" class="page cover-page">
+      <div class="cover-card">
+        <div class="seal big-seal">统</div>
+        <p class="eyebrow">九宫朝班 · 十选一抽卡 · 暗评分结算</p>
+        <h1>大一统帝国大挑战</h1>
+        <p class="subhead">从夏商周到清代的真实历史人物池中，每轮随机抽出十张天命卡。你可以逐张翻牌，也可以一键翻开。普通重抽与调任令各有十次；选人页可用神秘代码开启「无限重抽」和「自由换位」，真正的九职评分将在结局时揭晓。</p>
+        <div class="cover-stats">
+          <div><strong id="poolCount">载入中</strong><span>真实人物卡池</span></div>
+          <div><strong>9</strong><span>帝国职位</span></div>
+          <div><strong>10</strong><span>调任机会</span></div>
+          <div><strong>10</strong><span>结局等级</span></div>
+        </div>
+        <div class="cover-actions">
+          <button id="startBtn" class="primary-btn">开始游戏</button>
+          <button id="rulesBtn" class="ghost-btn">规则介绍</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="rulesPage" class="page rules-page hidden">
+      <article class="scroll-card rules-card">
+        <div class="section-title center-title">
+          <p class="label">玩法说明</p>
+          <h2>如何完成大一统帝国挑战</h2>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-item"><b>一、九职建国</b><p>依次填入君主、谋士、丞相、主帅、先锋、后宫/内廷、太子、后勤、外交九个位置。</p></div>
+          <div class="rule-item"><b>二、十卡天命</b><p>每轮点击「抽卡」，从全人物池随机出现十张卡，不按当前职位筛选。</p></div>
+          <div class="rule-item"><b>三、暗分选择</b><p>选择阶段不展示人物评分。你只能根据人物身份、朝代、稀有度、特性和隐患判断。</p></div>
+          <div class="rule-item"><b>四、翻牌交互</b><p>十张卡默认背面朝上，可以逐张点击翻开，也可以一键翻开全部。</p></div>
+          <div class="rule-item"><b>五、等级颜色</b><p>风险灰、普通绿、稀有蓝、史诗紫、传说红、神话金。卡面、边框、徽章和光效都会随等级变化。</p></div>
+          <div class="rule-item"><b>六、神秘代码</b><p>普通重抽与调任令默认各十次。开启「无限重抽」或「自由换位」时，需要输入神秘代码。</p></div>
+          <div class="rule-item"><b>七、最终揭晓</b><p>确认阵容后进入结局页，揭晓九职评分、羁绊加成、风险扣分与国运浮动。</p></div>
+          <div class="rule-item"><b>八、十档结局</b><p>从「亡国之局」到「万世一统」，总分不是唯一标准，君臣结构和继承风险也会影响国运。</p></div>
+        </div>
+        <div class="final-actions center-actions">
+          <button id="rulesStartBtn" class="primary-btn">开始游戏</button>
+          <button id="rulesBackBtn" class="ghost-btn">返回封面</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="gamePage" class="page game-page hidden">
+      <header class="game-header scroll-card">
+        <div class="game-title-wrap">
+          <div class="seal">统</div>
+          <div>
+            <p class="eyebrow">御前点将</p>
+            <h1>组建你的大一统班底</h1>
+            <p id="poolMeta" class="tiny-note">人物池载入中……</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="gameHomeBtn" class="ghost-btn">返回封面</button>
+          <button id="resetBtn" class="ghost-btn">重开一局</button>
+        </div>
+      </header>
+
+      <section class="scroll-card court-panel wide-card">
+        <div class="section-title draw-title">
+          <div>
+            <p class="label">九宫朝班</p>
+            <h2>帝国职位空位</h2>
+          </div>
+          <div id="roundBadge" class="round-badge">0 / 9</div>
+        </div>
+        <div class="progress-frame"><div id="progressBar" class="progress-bar"></div></div>
+        <div id="courtGrid" class="court-grid"></div>
+      </section>
+
+      <section class="layout-grid">
+        <article class="scroll-card oracle-card">
+          <div class="round-top">
+            <div>
+              <p class="label">当前轮次</p>
+              <h2 id="roundTitle">第 1 轮：择君主</h2>
+            </div>
+            <div id="positionToken" class="position-token">君主</div>
+          </div>
+          <p id="roundDesc" class="muted">点击「抽卡」，从全人物池中召出十张天命卡。</p>
+          <div class="oracle-tools vertical-tools">
+            <button id="drawBtn" class="primary-btn">抽卡</button>
+            <button id="revealAllBtn" class="jade-btn" disabled>一键翻开</button>
+            <button id="rerollBtn" class="jade-btn" disabled>卜筮改命 <span id="rerollCount">2</span></button>
+            <button id="infiniteRerollBtn" class="ghost-btn debug-btn">开启无限重抽</button>
+            <button id="freeAdjustBtn" class="ghost-btn debug-btn">开启自由换位</button>
+            <button id="autoBtn" class="jade-btn" disabled>谋臣荐才</button>
+          </div>
+          <p class="tiny-note">提示：评分不会在选卡阶段出现，结局页才会揭晓。</p>
+        </article>
+
+        <section class="draw-panel scroll-card">
+          <div class="section-title draw-title">
+            <div>
+              <p class="label">天命抽卡</p>
+              <h2 id="drawTitle">等待抽卡</h2>
+            </div>
+            <div class="position-token">十选一</div>
+          </div>
+          <div id="cardStage" class="card-stage empty-stage">
+            <div class="empty-mark">⌁</div>
+            <p>点击左侧「抽卡」，召出本轮十张人物卡。</p>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section id="adjustPage" class="page adjust-page hidden">
+      <header class="game-header scroll-card">
+        <div class="game-title-wrap">
+          <div class="seal">令</div>
+          <div>
+            <p class="eyebrow">临朝调任</p>
+            <h1>最后调整帝国班底</h1>
+            <p class="tiny-note">评分仍然隐藏。默认点击两个职位交换人物，每次交换消耗一枚调任令；本局默认共有十枚调任令。自由换位请在选人页用神秘代码开启。</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="adjustHomeBtn" class="ghost-btn">返回封面</button>
+          <button id="adjustRestartBtn" class="ghost-btn">重开一局</button>
+        </div>
+      </header>
+
+      <section class="scroll-card adjust-panel wide-card">
+        <div class="section-title draw-title">
+          <div>
+            <p class="label">十枚调任令</p>
+            <h2>交换职位，改变国运</h2>
+          </div>
+          <div id="adjustBadge" class="round-badge">剩余 3</div>
+        </div>
+        <p id="adjustHint" class="muted adjust-hint">请选择第一个职位。</p>
+        <div id="adjustGrid" class="adjust-grid"></div>
+        <div class="final-actions center-actions">
+          <button id="confirmResultBtn" class="primary-btn">确认阵容，揭晓结局</button>
+          <button id="clearAdjustSelectBtn" class="ghost-btn">取消当前选择</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="resultPage" class="page result-page hidden">
+      <section class="result-panel scroll-card">
+        <div class="result-header">
+          <div>
+            <p class="label">御前战报</p>
+            <h2 id="endingTitle">结局</h2>
+          </div>
+          <div id="endingGrade" class="ending-grade">S</div>
+        </div>
+        <p id="endingText" class="ending-text"></p>
+        <div class="score-summary">
+          <div><span>基础分</span><strong id="resultBaseScore">0</strong></div>
+          <div><span>羁绊</span><strong id="resultBondScore">+0</strong></div>
+          <div><span>风险</span><strong id="resultRiskScore">-0</strong></div>
+          <div><span>国运</span><strong id="resultEventScore">0</strong></div>
+          <div class="summary-total"><span>最终分</span><strong id="resultFinalScore">0</strong></div>
+        </div>
+        <div class="result-grid">
+          <div>
+            <h3>九职得分</h3>
+            <div id="roleBreakdown" class="breakdown"></div>
+          </div>
+          <div>
+            <h3>触发羁绊</h3>
+            <div id="bondList" class="event-list"></div>
+          </div>
+          <div>
+            <h3>国运风险</h3>
+            <div id="riskList" class="event-list"></div>
+          </div>
+        </div>
+        <div class="final-actions">
+          <button id="copyBtn" class="primary-btn">复制战报</button>
+          <button id="playAgainBtn" class="ghost-btn">再开一局</button>
+          <button id="homeBtn" class="ghost-btn">返回封面</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./people-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
